@@ -18,21 +18,15 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     
     steps:
-      - name: Download Build Artifact
-        uses: actions/download-artifact@v4
+      - name: Download Artifact from Build Workflow
+        uses: dawidd6/action-download-artifact@v6
         with:
+          workflow: build-on-pull-systems.yml 
           name: ustp-cicd-final-app-ubuntu-latest
           path: ./ready-to-publish
-          run-id: ${{ github.event.workflow_run.id || '' }}
-          github-token: ${{ github.token }}
-      - name: Fallback Download (für manuellen Start)
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        uses: actions/download-artifact@v4
-        with:
-          name: ustp-cicd-final-app-ubuntu-latest
-          path: ./ready-to-publish
-      - name: Verify files
-        run: ls -R ./ready-to-publish
+          branch: main
+          event: push 
+          workflow_conclusion: success
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
