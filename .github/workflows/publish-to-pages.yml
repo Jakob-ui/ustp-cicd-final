@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 jobs:
   deploy:
@@ -24,6 +25,14 @@ jobs:
           path: ./ready-to-publish
           run-id: ${{ github.event.workflow_run.id || '' }}
           github-token: ${{ github.token }}
+      - name: Fallback Download (für manuellen Start)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ustp-cicd-final-app-ubuntu-latest
+          path: ./ready-to-publish
+      - name: Verify files
+        run: ls -R ./ready-to-publish
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
