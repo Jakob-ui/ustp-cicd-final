@@ -2,7 +2,7 @@ name: publish-to-pages
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["build-on-pull"]
+    workflows: ["build-on-pull-systems"]
     types: [completed]
     branches: [main]
 
@@ -22,6 +22,8 @@ jobs:
         with:
           name: ustp-cicd-final-app
           path: ./ready-to-publish
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

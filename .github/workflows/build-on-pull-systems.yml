@@ -40,7 +40,7 @@ jobs:
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ustp-cicd-final-app-${{ matrix.os }}
+          name: ustp-cicd-final-app
           path: dist/ 
           retention-days: 5
 
