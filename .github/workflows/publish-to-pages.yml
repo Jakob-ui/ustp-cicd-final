@@ -24,9 +24,8 @@ jobs:
           workflow: build-on-pull-systems.yml 
           name: ustp-cicd-final-app-ubuntu-latest
           path: ./ready-to-publish
-          branch: main
-          event: push 
           workflow_conclusion: success
+          search_artifacts: true
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
