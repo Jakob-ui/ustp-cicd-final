@@ -3,7 +3,6 @@ on:
   pull_request:
     branches:
       - main
-
 jobs:
   build:
     name: build
@@ -17,7 +16,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
       - name: Install dependencies
         run: npm ci
       - name: Build Application
@@ -40,8 +39,8 @@ jobs:
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ustp-cicd-final-app
-          path: dist/ 
+          name: ustp-cicd-final-app-${{ matrix.os }}
+          path: dist/
           retention-days: 5
 
   build-summary:
