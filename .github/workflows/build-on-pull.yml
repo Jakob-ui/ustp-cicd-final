@@ -6,7 +6,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node
@@ -21,17 +24,16 @@ jobs:
         env:
           CI: false
 
-      - name: Run Tests
-        run: |
-          bash -lc "set -o pipefail; npm run test | tee test-results.txt"
+      - name: Run Tests (generate JUnit)
+        run: npm run test -- --reporter=junit > junit.xml
         env:
           CI: false
 
-      - name: Upload Test Results
+      - name: Upload Test Results (JUnit)
         uses: actions/upload-artifact@v4
         with:
-          name: ustp-cicd-final-test-results
-          path: test-results.txt
+          name: ustp-cicd-final-test-results-${{ matrix.os }}
+          path: junit.xml
           retention-days: 5
 
       - name: Upload Build Artifact
