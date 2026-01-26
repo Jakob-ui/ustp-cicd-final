@@ -9,5 +9,5 @@ matrix:
       - .wordlist.txt
     encoding: utf-8
   pipeline:
-  - step: pyspelling.filters.markdown
-  - step: pyspelling.filters.url
+    - step: pyspelling.filters.markdown
+    - step: pyspelling.filters.url
