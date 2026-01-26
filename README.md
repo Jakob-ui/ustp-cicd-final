@@ -1,6 +1,6 @@
 # USTP CI/CD Tetris 🕹️
 
-This is a Tetris application made for the USTP CI/CD final project. The repository demonstrates a full automation pipeline including testing, building, releasing, and deploying to GitHub Pages.
+This is a Tetris application made for the USTP CI/CD final project. The repository demonstrates a full automation pipeline including testing, bluiding, releasing, and deploying to GitHub Pages.
 
 ## Status Badges
 
